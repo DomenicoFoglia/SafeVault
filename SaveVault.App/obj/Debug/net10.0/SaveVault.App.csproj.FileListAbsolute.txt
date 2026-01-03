@@ -1,0 +1,12 @@
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.GeneratedMSBuildEditorConfig.editorconfig
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.AssemblyInfoInputs.cache
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.AssemblyInfo.cs
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.csproj.CoreCompileInputs.cache
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\bin\Debug\net10.0\SaveVault.App.deps.json
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\bin\Debug\net10.0\SaveVault.App.dll
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\bin\Debug\net10.0\SaveVault.App.pdb
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.csproj.AssemblyReference.cache
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.dll
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\refint\SaveVault.App.dll
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.pdb
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\ref\SaveVault.App.dll

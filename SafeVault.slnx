@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SaveVault.App/SaveVault.App.csproj" />
+  <Project Path="SaveVault.Tests/SaveVault.Tests.csproj" />
+</Solution>
