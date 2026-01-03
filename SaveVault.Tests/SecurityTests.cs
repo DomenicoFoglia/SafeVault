@@ -1,52 +1,55 @@
-﻿// Aggiungi questi test in SafeVault.Tests/SecurityTests.cs
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using SafeVault.App;
 
 namespace SafeVault.Tests
 {
     [TestFixture]
-    public class AuthTests
+    public class FinalSecurityTests
     {
+        private InputProtector _protector;
         private AuthService _authService;
         private AccessControl _accessControl;
+        private OutputService _outputService;
 
         [SetUp]
         public void Setup()
         {
+            _protector = new InputProtector();
             _authService = new AuthService();
             _accessControl = new AccessControl();
+            _outputService = new OutputService();
         }
 
+        // --- TEST PARTE 1: Validazione Input ---
         [Test]
-        public void Test_PasswordHashing_ShouldNotStorePlainText()
+        public void Test_Sanitization_RemovesSpecialChars()
         {
-            string password = "PasswordSicura123!";
-            string hash = _authService.HashPassword(password);
-
-            // Verifica che l'hash sia diverso dalla password originale
-            Assert.That(hash, Is.Not.EqualTo(password));
-            // Verifica che il login funzioni con l'hash generato
-            Assert.That(_authService.VerifyLogin(password, hash), Is.True);
+            string input = "admin'--";
+            Assert.That(_protector.SanitizeUsername(input), Is.EqualTo("admin"));
         }
 
+        // --- TEST PARTE 2: Autenticazione & Hashing ---
         [Test]
-        public void Test_UnauthorizedAccess_ToAdminDashboard()
+        public void Test_Auth_PasswordIsHashed()
         {
-            // Simuliamo un utente con ruolo semplice
-            string result = _accessControl.GetAdminDashboard("User");
-
-            // Verifichiamo che l'accesso venga negato
-            Assert.That(result, Does.Contain("Accesso Negato"));
+            string pwd = "myPassword123";
+            string hash = _authService.HashPassword(pwd);
+            Assert.That(hash, Is.Not.EqualTo(pwd));
+            Assert.That(_authService.VerifyLogin(pwd, hash), Is.True);
         }
 
+        // --- TEST PARTE 3: Debugging XSS (Encoding) ---
         [Test]
-        public void Test_AuthorizedAccess_ToAdminDashboard()
+        public void Test_XSS_OutputEncoding()
         {
-            // Simuliamo un utente con ruolo Admin
-            string result = _accessControl.GetAdminDashboard("Admin");
-
-            // Verifichiamo che l'accesso sia concesso
-            Assert.That(result, Does.Contain("Benvenuto"));
+            // Simuliamo un input malevolo che è riuscito a entrare nel sistema
+            string maliciousInput = "<script>alert('hack')</script>";
+            
+            // Verifichiamo che l'output sia codificato e quindi INNOCUO
+            string result = _outputService.FormatUserContent(maliciousInput);
+            
+            Assert.That(result, Does.Not.Contain("<script>"));
+            Assert.That(result, Is.EqualTo("&lt;script&gt;alert(&#39;hack&#39;)&lt;/script&gt;"));
         }
     }
 }
