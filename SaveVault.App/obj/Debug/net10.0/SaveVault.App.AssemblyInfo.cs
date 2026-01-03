@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SaveVault.App")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f2b816a49947c75dac8633e54a1461ff59458b18")]
 [assembly: System.Reflection.AssemblyProductAttribute("SaveVault.App")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SaveVault.App")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

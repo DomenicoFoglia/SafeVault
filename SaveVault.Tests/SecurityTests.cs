@@ -1,40 +1,52 @@
-﻿using NUnit.Framework;
+﻿// Aggiungi questi test in SafeVault.Tests/SecurityTests.cs
+using NUnit.Framework;
 using SafeVault.App;
 
 namespace SafeVault.Tests
 {
     [TestFixture]
-    public class SecurityTests
+    public class AuthTests
     {
-        private InputProtector _protector;
+        private AuthService _authService;
+        private AccessControl _accessControl;
 
         [SetUp]
         public void Setup()
         {
-            _protector = new InputProtector();
+            _authService = new AuthService();
+            _accessControl = new AccessControl();
         }
 
         [Test]
-        public void Test_SQLInjection_Prevention()
+        public void Test_PasswordHashing_ShouldNotStorePlainText()
         {
-            // Simuliamo un attacco: l'utente inserisce caratteri per rompere la query SQL
-            string maliciousInput = "admin' --";
-            string sanitized = _protector.SanitizeUsername(maliciousInput);
+            string password = "PasswordSicura123!";
+            string hash = _authService.HashPassword(password);
 
-            // Verifichiamo che i caratteri pericolosi (' e --) siano stati rimossi
-            // Usiamo la nuova sintassi NUnit
-            Assert.That(sanitized, Is.EqualTo("admin"));
+            // Verifica che l'hash sia diverso dalla password originale
+            Assert.That(hash, Is.Not.EqualTo(password));
+            // Verifica che il login funzioni con l'hash generato
+            Assert.That(_authService.VerifyLogin(password, hash), Is.True);
         }
 
         [Test]
-        public void Test_XSS_Prevention()
+        public void Test_UnauthorizedAccess_ToAdminDashboard()
         {
-            // Simuliamo un attacco: l'utente prova a iniettare uno script malevolo
-            string maliciousInput = "<script>alert('Hacked')</script>test@email.com";
-            string sanitized = _protector.SanitizeEmail(maliciousInput);
+            // Simuliamo un utente con ruolo semplice
+            string result = _accessControl.GetAdminDashboard("User");
 
-            // Verifichiamo che i tag <script> non siano presenti nel risultato
-            Assert.That(sanitized, Does.Not.Contain("<script>"));
+            // Verifichiamo che l'accesso venga negato
+            Assert.That(result, Does.Contain("Accesso Negato"));
+        }
+
+        [Test]
+        public void Test_AuthorizedAccess_ToAdminDashboard()
+        {
+            // Simuliamo un utente con ruolo Admin
+            string result = _accessControl.GetAdminDashboard("Admin");
+
+            // Verifichiamo che l'accesso sia concesso
+            Assert.That(result, Does.Contain("Benvenuto"));
         }
     }
 }

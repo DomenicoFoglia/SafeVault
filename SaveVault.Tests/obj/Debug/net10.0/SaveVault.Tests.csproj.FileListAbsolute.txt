@@ -207,3 +207,5 @@ D:\sw_net\progetti finali\security_and_authentication\SaveVault.Tests\obj\Debug\
 D:\sw_net\progetti finali\security_and_authentication\SaveVault.Tests\obj\Debug\net10.0\SaveVault.Tests.pdb
 D:\sw_net\progetti finali\security_and_authentication\SaveVault.Tests\obj\Debug\net10.0\SaveVault.Tests.genruntimeconfig.cache
 D:\sw_net\progetti finali\security_and_authentication\SaveVault.Tests\obj\Debug\net10.0\ref\SaveVault.Tests.dll
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.Tests\bin\Debug\net10.0\BCrypt.Net-Next.dll
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.Tests\obj\Debug\net10.0\SaveVault.Tests.sourcelink.json

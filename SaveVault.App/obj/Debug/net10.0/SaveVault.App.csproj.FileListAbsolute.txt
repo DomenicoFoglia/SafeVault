@@ -10,3 +10,4 @@ D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\ne
 D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\refint\SaveVault.App.dll
 D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.pdb
 D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\ref\SaveVault.App.dll
+D:\sw_net\progetti finali\security_and_authentication\SaveVault.App\obj\Debug\net10.0\SaveVault.App.sourcelink.json
